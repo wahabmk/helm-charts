@@ -1,4 +1,4 @@
-{{ if .Values.agent.managementCluster }}
+{{ if and .Values.agent.managementCluster .Values.classifierManager.enabled }}
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:

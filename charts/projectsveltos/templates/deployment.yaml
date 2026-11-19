@@ -734,6 +734,7 @@ spec:
       {{- end }}
       serviceAccountName: event-manager
       terminationGracePeriodSeconds: 10
+{{- if .Values.classifierManager.enabled }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -906,6 +907,7 @@ spec:
       {{- end }}
       serviceAccountName: classifier-manager
       terminationGracePeriodSeconds: 10
+{{- end }}
 {{ if .Values.shardController.enabled }}
 ---
 apiVersion: apps/v1

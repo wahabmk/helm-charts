@@ -6,6 +6,7 @@ templates:
   - templates/crd-manager-job.yaml
   - templates/register-mgmt-cluster-job.yaml
 set:
+  classifierManager.enabled: true
   clusterInventory.enabled: true
 tests:
   - it: no nodeSelector by default

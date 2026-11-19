@@ -92,6 +92,7 @@ tests:
       path: metadata.name
       value: classifier-manager
     set:
+      classifierManager.enabled: true
       classifierManager.podLabels:
         azure.workload.identity/use: "true"
     asserts:

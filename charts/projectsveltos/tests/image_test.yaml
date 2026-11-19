@@ -76,6 +76,7 @@ tests:
       path: metadata.name
       value: classifier-manager
     set:
+      classifierManager.enabled: true
       classifierManager.manager.image.tag: v0.0.0
       global.registry: registry.example
     asserts:

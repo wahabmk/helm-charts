@@ -1,0 +1,84 @@
+# $schema: https://raw.githubusercontent.com/helm-unittest/helm-unittest/refs/heads/main/schema/helm-testsuite.json
+suite: classifier-manager
+templates:
+  - templates/deployment.yaml
+  - templates/configmap.yaml
+  - templates/serviceaccount.yaml
+  - templates/classifier-manager.yaml
+  - templates/classifier-manager-metrics-reader-rbac.yaml
+  - templates/classifier-manager-proxy-rbac.yaml
+  - templates/classifier-manager-rbac.yaml
+  - templates/classifier-manager-role-extra-rbac.yaml
+  - templates/classifier-manager-rolebinding-extra-rbac.yaml
+  - templates/classifier-role-sveltos-agent-in-mgmt-cluster-rbac.yaml
+  - templates/classifier-rolebinding-sveltos-agent-in-mgmt-cluster-rbac.yaml
+tests:
+  - it: does not render the classifier-manager Deployment by default
+    template: templates/deployment.yaml
+    documentSelector:
+      path: metadata.name
+      value: classifier-manager
+      skipEmptyTemplates: true
+    asserts:
+      - hasDocuments:
+          count: 0
+          filterAware: true
+  - it: does not render the classifier-manager ServiceAccount by default
+    template: templates/serviceaccount.yaml
+    documentSelector:
+      path: metadata.name
+      value: classifier-manager
+      skipEmptyTemplates: true
+    asserts:
+      - hasDocuments:
+          count: 0
+          filterAware: true
+  - it: does not render classifier-manager Service, ServiceMonitor or RBAC by default
+    set:
+      agent.managementCluster: true
+      prometheus.enabled: true
+    templates:
+      - templates/classifier-manager.yaml
+      - templates/classifier-manager-metrics-reader-rbac.yaml
+      - templates/classifier-manager-proxy-rbac.yaml
+      - templates/classifier-manager-rbac.yaml
+      - templates/classifier-manager-role-extra-rbac.yaml
+      - templates/classifier-manager-rolebinding-extra-rbac.yaml
+      - templates/classifier-role-sveltos-agent-in-mgmt-cluster-rbac.yaml
+      - templates/classifier-rolebinding-sveltos-agent-in-mgmt-cluster-rbac.yaml
+    asserts:
+      - hasDocuments:
+          count: 0
+  - it: renders the classifier-manager Deployment when enabled
+    template: templates/deployment.yaml
+    set:
+      classifierManager.enabled: true
+    documentSelector:
+      path: metadata.name
+      value: classifier-manager
+    asserts:
+      - isKind:
+          of: Deployment
+      - equal:
+          path: spec.template.spec.serviceAccountName
+          value: classifier-manager
+  - it: renders the classifier-manager ServiceAccount when enabled
+    template: templates/serviceaccount.yaml
+    set:
+      classifierManager.enabled: true
+    documentSelector:
+      path: metadata.name
+      value: classifier-manager
+    asserts:
+      - isKind:
+          of: ServiceAccount
+  - it: renders the agent-in-mgmt-cluster RBAC only when enabled and agent.managementCluster is true
+    set:
+      classifierManager.enabled: true
+      agent.managementCluster: true
+    templates:
+      - templates/classifier-role-sveltos-agent-in-mgmt-cluster-rbac.yaml
+      - templates/classifier-rolebinding-sveltos-agent-in-mgmt-cluster-rbac.yaml
+    asserts:
+      - hasDocuments:
+          count: 1

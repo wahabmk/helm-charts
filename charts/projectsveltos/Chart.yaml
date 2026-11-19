@@ -2,7 +2,7 @@ apiVersion: v2
 name: projectsveltos
 description: Projectsveltos helm chart for Kubernetes
 type: application
-version: 1.17.1
+version: 1.17.1-no-classifier-manager
 # renovate: docker=docker.io/projectsveltos/addon-controller
 appVersion: "v1.17.1"
 kubeVersion: ">=1.25.0-0"

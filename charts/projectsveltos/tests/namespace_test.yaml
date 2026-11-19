@@ -6,6 +6,7 @@ release:
   namespace: namespace-under-test
 set:
   agent.managementCluster: true
+  classifierManager.enabled: true
   clusterInventory.enabled: true
   prometheus.enabled: true
   addonController.driftDetectionManagerPatchConfigMap.data.test: test

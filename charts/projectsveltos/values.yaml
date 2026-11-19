@@ -155,6 +155,8 @@ addonController:
   serviceMonitor:
     additionalLabels: {}
 classifierManager:
+  # -- Deploy the classifier-manager. Disabled by default.
+  enabled: false
   annotations: {}
   labels: {}
   podLabels: {}

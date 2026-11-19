@@ -342,6 +342,10 @@
         "annotations": {
           "type": "object"
         },
+        "enabled": {
+          "description": "Deploy the classifier-manager. Disabled by default.",
+          "type": "boolean"
+        },
         "labels": {
           "type": "object"
         },

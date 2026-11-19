@@ -5,6 +5,8 @@ templates:
   - templates/classifier-manager.yaml
   - templates/event-manager.yaml
   - templates/sc-manager.yaml
+set:
+  classifierManager.enabled: true
 tests:
   - it: no ServiceMonitor by default
     asserts:

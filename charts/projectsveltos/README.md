@@ -103,6 +103,7 @@ Kubernetes: `>=1.25.0-0`
 | addonController.roleExtra.rules[0].verbs[3] | string | `"update"` |  |
 | addonController.clusterRoleExtra.rules | string | `nil` |  |
 | addonController.serviceMonitor.additionalLabels | object | `{}` |  |
+| classifierManager.enabled | bool | `false` | Deploy the classifier-manager. Disabled by default. |
 | classifierManager.annotations | object | `{}` |  |
 | classifierManager.labels | object | `{}` |  |
 | classifierManager.podLabels | object | `{}` |  |
